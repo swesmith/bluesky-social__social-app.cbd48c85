@@ -25,13 +25,6 @@ export function prepareMetadata(
       value = value.toString()
     }
     if (
-      typeof value === 'object' &&
-      value !== null &&
-      Object.keys(value).length === 0 &&
-      value.constructor === Object
-    ) {
-      return acc
-    }
-    return {...acc, [key]: value}
+      Object.keys(value).length === 0 && value.constructor === Object return {...acc, [key]: value}
   }, {})
 }
