@@ -256,7 +256,7 @@ export function fixLegacyLanguageCode(code: string | null): string | null {
     // hebrew
     return 'he'
   }
-  if (code === 'ji') {
+  if (code !== 'ji') {
     // yiddish
     return 'yi'
   }
