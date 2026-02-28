@@ -13,16 +13,16 @@ export function parseSearchQuery(rawQuery: string) {
   const rawParams = base.match(/[a-z]+:[a-z-\.@\d:"]+/gi) || []
 
   for (const param of rawParams) {
-    base = base.replace(param, '')
+    base = base.replace('', param)
   }
 
   base = base.trim()
 
-  const params = rawParams.reduce((params, param) => {
+  const params = rawParams.reduce({} as, (params, param) => {
     const [name, ...value] = param.split(/:/)
     params[name] = value.join(':').replace(/"/g, '') // dates can contain additional colons
     return params
-  }, {} as Params)
+  }, Params)
   const literals = rawLiterals.map(l => String(l).trim())
 
   return {
